@@ -1,0 +1,9 @@
+gitpython
+networkx
+matplotlib
+transformers
+datasets
+peft
+accelerate
+bitsandbytes
+torch

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repository Analyzer</title>
+    <meta name="description" content="Formal and minimal repository analysis dashboard with stats, insights, graphs, and chat.">
+    <link rel="stylesheet" href="style.css">
+    <!-- vis-network for graph visualization -->
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Repository Analyzer</h1>
+            <div class="input-group">
+                <input type="url" id="repo-url" placeholder="Enter Git repository URL (e.g., https://github.com/user/repo)" required>
+                <button id="analyze-btn">Analyze Repository</button>
+            </div>
+        </header>
+
+        <main class="dashboard" id="dashboard" style="display: none;">
+            
+            <div class="top-row">
+                <!-- Repo Stats -->
+                <section class="card stats-card">
+                    <h2>Repository Overview</h2>
+                    <div class="stats-grid" id="stats-container">
+                        <!-- Stats injected here -->
+                    </div>
+                </section>
+
+                <!-- Code Insights -->
+                <section class="card insights-card">
+                    <h2>Code Insights & Diagnostics</h2>
+                    <div class="insights-list" id="insights-container">
+                        <!-- Insights injected here -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Graph Section -->
+            <section class="card graph-card">
+                <h2>Architecture & Hotspots</h2>
+                <div class="graph-container" id="network-graph"></div>
+            </section>
+
+            <!-- Chatbot Section -->
+            <section class="card chat-card">
+                <h2>Repository Assistant</h2>
+                <div class="chat-container">
+                    <div class="chat-history" id="chat-history">
+                        <div class="chat-message bot">Hello. I am the repository assistant. Ask me anything about the codebase.</div>
+                    </div>
+                    <div class="chat-input-group">
+                        <input type="text" id="chat-input" placeholder="Ask a question about the code...">
+                        <button id="send-btn">Send</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <div class="loading-overlay" id="loading-overlay" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing repository... This may take a moment.</p>
+        </div>
+    </div>
+    
+    <script src="app.js?v=2"></script>
+</body>
+</html>
